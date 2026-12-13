@@ -14,16 +14,16 @@ public final class ArrayMap<K, V> implements MyMap<K, V> {
 
     @Override
     public void put(K key, V value){
-        for (Entry<K, V> entry : entries) {
-            if(entry == null || java.util.Objects.equals(entry.getKey(), key)){
-                entry = new Entry<>(key, value); 
+        for (int i = 0; i<entries.length; i++) {
+            if(entries[i] == null || java.util.Objects.equals(entries[i].getKey(), key)){
+                entries[i] = new Entry<>(key, value); 
                 return;
             }
         }
         this.entries = GenericArrayHelper.copyArrayWithIncreasedSize(entries, entries.length * 2); 
-        for(Entry<K, V> entry : entries){
-            if(entry == null){
-                entry = new Entry<>(key, value); 
+        for(int x = 0; x<entries.length; x++){
+            if(entries[x] == null){
+                entries[x] = new Entry<>(key, value); 
                 return; 
             }
         }
