@@ -1,4 +1,5 @@
 public class BubbleSort{
+    // Bubblesort Implementierung in main Methode
     public static void main(String[] args){
         int[] array = new int[args.length]; 
         //args in neues Array übertragen
